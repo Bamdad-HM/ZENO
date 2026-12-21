@@ -1,0 +1,333 @@
+
+package com.zeno.browser
+
+import android.os.Build
+import android.os.Bundle
+import android.view.View
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import coil.ImageLoader
+import coil.compose.AsyncImage
+import coil.decode.GifDecoder
+import coil.decode.ImageDecoderDecoder
+import kotlinx.coroutines.delay
+
+private val ZenoBlack = Color(0xFF101719)
+private val ZenoTeal = Color(0xFF48C9B0)
+private val ZenoCard = Color(0xFF1C292D)
+
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val imageLoader = ImageLoader.Builder(this)
+            .components {
+                if (Build.VERSION.SDK_INT >= 28) {
+                    add(ImageDecoderDecoder.Factory())
+                } else {
+                    add(GifDecoder.Factory())
+                }
+            }
+            .build()
+
+        setContent {
+            var showSplash by remember {
+                mutableStateOf(true)
+            }
+
+            LaunchedEffect(Unit) {
+                window.decorView.systemUiVisibility =
+                    (View.SYSTEM_UI_FLAG_FULLSCREEN
+                    or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                    or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+
+                delay(3000)
+
+                showSplash = false
+
+                window.decorView.systemUiVisibility =
+                    View.SYSTEM_UI_FLAG_VISIBLE
+            }
+
+            MaterialTheme(
+                colorScheme = darkColorScheme(
+                    background = ZenoBlack,
+                    surface = ZenoCard,
+                    primary = ZenoTeal
+                )
+            ) {
+                if (showSplash) {
+                    SplashScreen(imageLoader)
+                } else {
+                    HomeScreen(imageLoader)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun SplashScreen(imageLoader: ImageLoader) {
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ZenoBlack)
+    ) {
+        AsyncImage(
+            model = R.drawable.zeno_isfahan,
+            imageLoader = imageLoader,
+            contentDescription = "Isfahan animated background",
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.18f))
+        )
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 55.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                text = "ZENO",
+                color = Color.White,
+                fontSize = 34.sp,
+                fontWeight = FontWeight.Light,
+                letterSpacing = 8.sp
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "به وسعت جهان",
+                color = Color.White,
+                fontSize = 15.sp
+            )
+        }
+    }
+}
+
+@Composable
+fun HomeScreen(imageLoader: ImageLoader) {
+
+    var searchText by remember {
+        mutableStateOf("")
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ZenoBlack)
+    ) {
+
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(270.dp)
+        ) {
+            AsyncImage(
+                model = R.drawable.zeno_isfahan,
+                imageLoader = imageLoader,
+                contentDescription = "Isfahan theme",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.30f))
+            )
+
+            Column(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "⌂  ZENO",
+                    color = ZenoTeal,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 5.sp
+                )
+
+                Text(
+                    text = "زنو، به وسعت جهان",
+                    color = Color.White,
+                    fontSize = 15.sp
+                )
+            }
+        }
+
+        OutlinedTextField(
+            value = searchText,
+            onValueChange = { searchText = it },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    start = 18.dp,
+                    end = 18.dp,
+                    top = 18.dp,
+                    bottom = 12.dp
+                ),
+            placeholder = {
+                Text(
+                    "جست‌وجو در وب...",
+                    color = Color.LightGray
+                )
+            },
+            leadingIcon = {
+                Text("⌕", fontSize = 27.sp)
+            },
+            trailingIcon = {
+                Text("🎙", fontSize = 20.sp)
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(28.dp),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = ZenoTeal,
+                unfocusedBorderColor = Color.Gray,
+                focusedTextColor = Color.White,
+                unfocusedTextColor = Color.White,
+                cursorColor = ZenoTeal
+            )
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            ShortcutItem("G", "Google")
+            ShortcutItem("▶", "YouTube")
+            ShortcutItem("W", "Wikipedia")
+            ShortcutItem("✈", "Telegram")
+            ShortcutItem("+", "افزودن")
+        }
+
+        Spacer(modifier = Modifier.height(22.dp))
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = ZenoCard
+            ),
+            shape = RoundedCornerShape(18.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp)
+            ) {
+                Text(
+                    text = "به ZENO خوش آمدید",
+                    color = ZenoTeal,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = "جهان وب را کشف کنید.",
+                    color = Color.White,
+                    fontSize = 14.sp
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(ZenoCard)
+                .navigationBarsPadding()
+                .padding(vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            BottomItem("⌂", "خانه", true)
+            BottomItem("▦", "دسته‌بندی", false)
+            BottomItem("♧", "بوکمارک‌ها", false)
+            BottomItem("↓", "دانلودها", false)
+            BottomItem("☰", "بیشتر", false)
+        }
+    }
+}
+
+@Composable
+fun ShortcutItem(symbol: String, label: String) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            modifier = Modifier
+                .size(52.dp)
+                .background(ZenoCard, RoundedCornerShape(15.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = symbol,
+                color = ZenoTeal,
+                fontSize = 23.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(5.dp))
+
+        Text(
+            text = label,
+            color = Color.White,
+            fontSize = 10.sp
+        )
+    }
+}
+
+@Composable
+fun BottomItem(
+    symbol: String,
+    label: String,
+    selected: Boolean
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = symbol,
+            color = if (selected) ZenoTeal else Color.LightGray,
+            fontSize = 23.sp
+        )
+
+        Text(
+            text = label,
+            color = if (selected) ZenoTeal else Color.LightGray,
+            fontSize = 10.sp
+        )
+    }
+}
