@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -181,6 +182,7 @@ fun SplashScreen(
             val elapsedMs =
                 (frameTime - startTime) / 1_000_000.0
 
+            // Keep animation speed 12% faster
             val animationTime =
                 ((elapsedMs * 1.12) % duration).toInt()
 
@@ -205,11 +207,13 @@ fun SplashScreen(
             .background(ZenoBlack),
         contentAlignment = Alignment.Center
     ) {
+        // Smaller GIF with high-quality scaling
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = "Isfahan animated background",
-            modifier = Modifier.fillMaxSize(0.97f),
-            contentScale = ContentScale.Crop
+            modifier = Modifier.fillMaxSize(0.88f),
+            contentScale = ContentScale.Fit,
+            filterQuality = FilterQuality.High
         )
 
         Box(
@@ -363,16 +367,10 @@ fun HomeScreen(
                 )
             },
             leadingIcon = {
-                Text(
-                    text = "⌕",
-                    fontSize = 27.sp
-                )
+                Text("⌕", fontSize = 27.sp)
             },
             trailingIcon = {
-                Text(
-                    text = "🎙",
-                    fontSize = 20.sp
-                )
+                Text("🎙", fontSize = 20.sp)
             },
             singleLine = true,
             shape = RoundedCornerShape(28.dp),
