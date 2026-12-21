@@ -182,7 +182,7 @@ fun SplashScreen(
             val elapsedMs =
                 (frameTime - startTime) / 1_000_000.0
 
-            // Keep animation speed 12% faster
+            // Animation speed: 12% faster
             val animationTime =
                 ((elapsedMs * 1.12) % duration).toInt()
 
@@ -198,7 +198,7 @@ fun SplashScreen(
         }
     }
 
-    // Reading frameTick triggers recomposition for GIF frames
+    // Trigger recomposition for GIF frames
     val currentFrame = frameTick
 
     Box(
@@ -207,15 +207,17 @@ fun SplashScreen(
             .background(ZenoBlack),
         contentAlignment = Alignment.Center
     ) {
-        // Smaller GIF with high-quality scaling
+
+        // Full-screen GIF with high-quality scaling
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = "Isfahan animated background",
-            modifier = Modifier.fillMaxSize(0.88f),
-            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
             filterQuality = FilterQuality.High
         )
 
+        // Cinematic dark overlay
         Box(
             modifier = Modifier
                 .fillMaxSize()
