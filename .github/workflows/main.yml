@@ -30,6 +30,18 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Download ZENO Fonts
+        run: |
+          mkdir -p app/src/main/assets/fonts
+
+          curl -fL --globoff "https://raw.githubusercontent.com/aminabedi68/Estedad/master/fonts/variable/Estedad[wght].ttf" -o app/src/main/assets/fonts/Estedad.ttf
+
+          curl -fL --globoff "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter[opsz,wght].ttf" -o app/src/main/assets/fonts/Inter.ttf
+
+          curl -fL "https://raw.githubusercontent.com/aminabedi68/Estedad/master/OFL.txt" -o app/src/main/assets/fonts/OFL-Estedad.txt
+
+          curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt" -o app/src/main/assets/fonts/OFL-Inter.txt
+
       - name: Build Debug APK
         run: gradle assembleDebug --stacktrace --info
 
