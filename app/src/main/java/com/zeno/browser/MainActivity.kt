@@ -34,7 +34,6 @@ private val ZenoBlack = Color(0xFF101719)
 private val ZenoTeal = Color(0xFF48C9B0)
 private val ZenoCard = Color(0xFF1C292D)
 
-// Load fonts from assets/fonts
 @Composable
 fun zenoAssetFont(fileName: String): FontFamily {
     val context = LocalContext.current
@@ -55,7 +54,6 @@ fun zenoAssetFont(fileName: String): FontFamily {
     }
 }
 
-// Apply Estedad to all default Material text styles
 fun zenoTypography(persian: FontFamily): Typography {
     val base = Typography()
 
@@ -66,19 +64,15 @@ fun zenoTypography(persian: FontFamily): Typography {
         displayLarge = base.displayLarge.withPersianFont(),
         displayMedium = base.displayMedium.withPersianFont(),
         displaySmall = base.displaySmall.withPersianFont(),
-
         headlineLarge = base.headlineLarge.withPersianFont(),
         headlineMedium = base.headlineMedium.withPersianFont(),
         headlineSmall = base.headlineSmall.withPersianFont(),
-
         titleLarge = base.titleLarge.withPersianFont(),
         titleMedium = base.titleMedium.withPersianFont(),
         titleSmall = base.titleSmall.withPersianFont(),
-
         bodyLarge = base.bodyLarge.withPersianFont(),
         bodyMedium = base.bodyMedium.withPersianFont(),
         bodySmall = base.bodySmall.withPersianFont(),
-
         labelLarge = base.labelLarge.withPersianFont(),
         labelMedium = base.labelMedium.withPersianFont(),
         labelSmall = base.labelSmall.withPersianFont()
@@ -173,7 +167,6 @@ fun SplashScreen(
 
     LaunchedEffect(movie) {
         val duration = movie.duration().coerceAtLeast(1)
-
         val startTime = withFrameNanos { it }
 
         while (true) {
@@ -182,7 +175,7 @@ fun SplashScreen(
             val elapsedMs =
                 (frameTime - startTime) / 1_000_000.0
 
-            // Animation speed: 12% faster
+            // Preserve 12% faster animation
             val animationTime =
                 ((elapsedMs * 1.12) % duration).toInt()
 
@@ -198,8 +191,9 @@ fun SplashScreen(
         }
     }
 
-    // Trigger recomposition for GIF frames
-    val currentFrame = frameTick
+    // Reading frameTick triggers recomposition
+    @Suppress("UNUSED_VARIABLE")
+    val animationFrame = frameTick
 
     Box(
         modifier = Modifier
@@ -208,7 +202,7 @@ fun SplashScreen(
         contentAlignment = Alignment.Center
     ) {
 
-        // Full-screen GIF with high-quality scaling
+        // Full-screen animated background
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = "Isfahan animated background",
@@ -217,7 +211,7 @@ fun SplashScreen(
             filterQuality = FilterQuality.High
         )
 
-        // Cinematic dark overlay
+        // Cinematic overlay
         Box(
             modifier = Modifier
                 .fillMaxSize()
