@@ -1,42 +1,35 @@
-
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
+    <!-- Main Taq Kasra silhouette -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#48C9B0"
-        android:strokeWidth="3.5"
-        android:strokeLineCap="round"
+        android:strokeWidth="4"
+        android:strokeLineCap="square"
         android:strokeLineJoin="round"
-        android:pathData="M24,82 L24,52 C24,34 39,20 54,20 C69,20 84,34 84,52 L84,82" />
+        android:pathData="M22,84 L22,61 C22,43 35,29 54,17 C73,29 86,43 86,61 L86,84" />
 
+    <!-- Inner arch -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#C4D1CE"
         android:strokeWidth="2.5"
-        android:pathData="M34,82 L34,55 C34,43 43,33 54,33 C65,33 74,43 74,55 L74,82" />
+        android:pathData="M34,84 L34,63 C34,49 42,39 54,31 C66,39 74,49 74,63 L74,84" />
 
+    <!-- Brick courses -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#48C9B0"
-        android:strokeWidth="2.5"
-        android:pathData="M44,82 L44,58 C44,52 48,46 54,46 C60,46 64,52 64,58 L64,82" />
+        android:strokeWidth="1.5"
+        android:pathData="M22,72 L34,72 M74,72 L86,72 M22,79 L34,79 M74,79 L86,79" />
 
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#48C9B0"
-        android:strokeWidth="3"
-        android:pathData="M17,67 C30,91 75,96 91,59" />
-
-    <path
-        android:fillColor="#48C9B0"
-        android:pathData="M21,67 A4,4 0 1,1 13,67 A4,4 0 1,1 21,67" />
-
+    <!-- Monument base -->
     <path
         android:fillColor="#C4D1CE"
-        android:pathData="M94,59 A3,3 0 1,1 88,59 A3,3 0 1,1 94,59" />
+        android:pathData="M17,86 L91,86 L91,90 L17,90 Z" />
 
 </vector>
