@@ -1,23 +1,27 @@
 
 package com.zeno.browser
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Movie
 import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.ImageLoader
@@ -74,7 +78,7 @@ class MainActivity : ComponentActivity() {
                 if (showSplash) {
                     SplashScreen(imageLoader)
                 } else {
-                    HomeScreen(imageLoader)
+                    HomeScreen()
                 }
             }
         }
@@ -129,7 +133,31 @@ fun SplashScreen(imageLoader: ImageLoader) {
 }
 
 @Composable
-fun HomeScreen(imageLoader: ImageLoader) {
+fun HomeScreen() {
+
+    val context = LocalContext.current
+
+    val staticIsfahan = remember {
+        val movie = context.resources
+            .openRawResource(R.drawable.zeno_isfahan)
+            .use { Movie.decodeStream(it) }
+            ?: throw IllegalStateException(
+                "Could not decode Isfahan GIF"
+            )
+
+        val bitmap = Bitmap.createBitmap(
+            movie.width().coerceAtLeast(1),
+            movie.height().coerceAtLeast(1),
+            Bitmap.Config.ARGB_8888
+        )
+
+        val canvas = Canvas(bitmap)
+
+        movie.setTime(0)
+        movie.draw(canvas, 0f, 0f)
+
+        bitmap.asImageBitmap()
+    }
 
     var searchText by remember {
         mutableStateOf("")
@@ -146,9 +174,8 @@ fun HomeScreen(imageLoader: ImageLoader) {
                 .fillMaxWidth()
                 .height(270.dp)
         ) {
-            AsyncImage(
-                model = R.drawable.zeno_isfahan,
-                imageLoader = imageLoader,
+            Image(
+                bitmap = staticIsfahan,
                 contentDescription = "Isfahan theme",
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
@@ -288,7 +315,10 @@ fun ShortcutItem(symbol: String, label: String) {
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .background(ZenoCard, RoundedCornerShape(15.dp)),
+                .background(
+                    ZenoCard,
+                    RoundedCornerShape(15.dp)
+                ),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -320,13 +350,15 @@ fun BottomItem(
     ) {
         Text(
             text = symbol,
-            color = if (selected) ZenoTeal else Color.LightGray,
+            color = if (selected) ZenoTeal
+                    else Color.LightGray,
             fontSize = 23.sp
         )
 
         Text(
             text = label,
-            color = if (selected) ZenoTeal else Color.LightGray,
+            color = if (selected) ZenoTeal
+                    else Color.LightGray,
             fontSize = 10.sp
         )
     }
