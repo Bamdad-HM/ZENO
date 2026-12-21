@@ -1,0 +1,74 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Persian Arch -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#48C9B0"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M24,82
+            L24,52
+            C24,34 39,20 54,20
+            C69,20 84,34 84,52
+            L84,82" />
+
+    <!-- Middle Arch -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#C4D1CE"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M34,82
+            L34,55
+            C34,43 43,33 54,33
+            C65,33 74,43 74,55
+            L74,82" />
+
+    <!-- Inner Arch -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#48C9B0"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="
+            M44,82
+            L44,58
+            C44,52 48,46 54,46
+            C60,46 64,52 64,58
+            L64,82" />
+
+    <!-- Orbital Path -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#48C9B0"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="
+            M17,67
+            C30,91 75,96 91,59" />
+
+    <!-- Orbital Accent -->
+    <circle
+        android:cx="17"
+        android:cy="67"
+        android:radius="4"
+        android:fillColor="#48C9B0" />
+
+    <circle
+        android:cx="91"
+        android:cy="59"
+        android:radius="3"
+        android:fillColor="#C4D1CE" />
+
+</vector>
