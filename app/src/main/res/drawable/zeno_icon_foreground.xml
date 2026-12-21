@@ -1,35 +1,63 @@
+
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Main Taq Kasra silhouette -->
+    <!-- Outer golden silhouette of Taq Kasra -->
     <path
         android:fillColor="#00000000"
-        android:strokeColor="#48C9B0"
-        android:strokeWidth="4"
+        android:strokeColor="#D9A441"
+        android:strokeWidth="5"
         android:strokeLineCap="square"
         android:strokeLineJoin="round"
-        android:pathData="M22,84 L22,61 C22,43 35,29 54,17 C73,29 86,43 86,61 L86,84" />
+        android:pathData="M18,88 L18,64 C18,43 35,27 54,14 C73,27 90,43 90,64 L90,88" />
 
-    <!-- Inner arch -->
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#C4D1CE"
-        android:strokeWidth="2.5"
-        android:pathData="M34,84 L34,63 C34,49 42,39 54,31 C66,39 74,49 74,63 L74,84" />
-
-    <!-- Brick courses -->
+    <!-- Main turquoise inner arch -->
     <path
         android:fillColor="#00000000"
         android:strokeColor="#48C9B0"
-        android:strokeWidth="1.5"
-        android:pathData="M22,72 L34,72 M74,72 L86,72 M22,79 L34,79 M74,79 L86,79" />
+        android:strokeWidth="3"
+        android:strokeLineCap="square"
+        android:strokeLineJoin="round"
+        android:pathData="M30,88 L30,65 C30,50 41,39 54,29 C67,39 78,50 78,65 L78,88" />
 
-    <!-- Monument base -->
+    <!-- Deep lapis blue inner contour -->
     <path
-        android:fillColor="#C4D1CE"
-        android:pathData="M17,86 L91,86 L91,90 L17,90 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#315A91"
+        android:strokeWidth="2"
+        android:pathData="M38,88 L38,67 C38,55 45,46 54,40 C63,46 70,55 70,67 L70,88" />
+
+    <!-- Golden arch keystone -->
+    <path
+        android:fillColor="#D9A441"
+        android:pathData="M48,32 L54,25 L60,32 L54,38 Z" />
+
+    <!-- Geometric ornaments, left -->
+    <path
+        android:fillColor="#48C9B0"
+        android:pathData="M21,53 L25,49 L29,53 L25,57 Z M21,65 L25,61 L29,65 L25,69 Z M21,77 L25,73 L29,77 L25,81 Z" />
+
+    <!-- Geometric ornaments, right -->
+    <path
+        android:fillColor="#48C9B0"
+        android:pathData="M79,53 L83,49 L87,53 L83,57 Z M79,65 L83,61 L87,65 L83,69 Z M79,77 L83,73 L87,77 L83,81 Z" />
+
+    <!-- Golden brick details -->
+    <path
+        android:fillColor="#D9A441"
+        android:pathData="M18,72 L29,72 L29,74 L18,74 Z M79,72 L90,72 L90,74 L79,74 Z M18,82 L29,82 L29,84 L18,84 Z M79,82 L90,82 L90,84 L79,84 Z" />
+
+    <!-- Decorative turquoise base -->
+    <path
+        android:fillColor="#48C9B0"
+        android:pathData="M13,89 L95,89 L95,92 L13,92 Z" />
+
+    <!-- Golden base line -->
+    <path
+        android:fillColor="#D9A441"
+        android:pathData="M21,95 L87,95 L87,97 L21,97 Z" />
 
 </vector>
